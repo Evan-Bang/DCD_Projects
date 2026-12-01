@@ -1,0 +1,19 @@
+# vsim -c -do "alu.m_sim" tb_alu 
+# Start time: 20:50:13 on Apr 25,2026
+# Loading sv_std.std
+# Loading work.tb_alu
+# Loading work.alu
+# do alu.m_sim
+# i=0 sel=00 a=10 b=5 | DUT f=15 ov=0 | EXP f=15 ov=0
+# i=1 sel=00 a=255 b=1 | DUT f=256 ov=0 | EXP f=256 ov=0
+# i=2 sel=00 a=10 b=5 | DUT f=15 ov=0 | EXP f=15 ov=0
+# i=3 sel=00 a=5 b=10 | DUT f=15 ov=0 | EXP f=15 ov=0
+# i=4 sel=00 a=3 b=3 | DUT f=6 ov=0 | EXP f=6 ov=0
+# i=5 sel=00 a=5 b=15 | DUT f=20 ov=0 | EXP f=20 ov=0
+# i=6 sel=00 a=10 b=2 | DUT f=12 ov=0 | EXP f=12 ov=0
+# i=7 sel=00 a=10 b=0 | DUT f=10 ov=0 | EXP f=10 ov=0
+# TEST PASSED - NO MISMATCHES
+# ** Note: $finish    : tb_alu.sv(130)
+#    Time: 160 ns  Iteration: 0  Instance: /tb_alu
+# End time: 20:50:13 on Apr 25,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0

@@ -1,0 +1,1 @@
+Warning (10268): Verilog HDL information at calculator_wrapper.sv(20): always construct contains both blocking and non-blocking assignments File: /home/ubuntu/environment/ece2613/labfinal/part1/calculator_wrapper.sv Line: 20

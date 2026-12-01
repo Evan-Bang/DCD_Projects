@@ -1,0 +1,529 @@
+Analysis & Synthesis report for piano_top
+Sun May  3 19:52:50 2026
+Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. General Register Statistics
+  9. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 10. Parameter Settings for User Entity Instance: piano_top:u_top|counter_divider:u_counter
+ 11. Port Connectivity Checks: "piano_top:u_top|svn_seg_decoder:u_seg5"
+ 12. Port Connectivity Checks: "piano_top:u_top|svn_seg_decoder:u_seg4"
+ 13. Port Connectivity Checks: "piano_top:u_top|svn_seg_decoder:u_seg3"
+ 14. Port Connectivity Checks: "piano_top:u_top|svn_seg_decoder:u_seg1"
+ 15. Port Connectivity Checks: "piano_top:u_top|svn_seg_decoder:u_seg0"
+ 16. Port Connectivity Checks: "piano_top:u_top|octave_decoder:u_octave"
+ 17. Port Connectivity Checks: "piano_top:u_top"
+ 18. Post-Synthesis Netlist Statistics for Top Partition
+ 19. Elapsed Time Per Partition
+ 20. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2023  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++-------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                        ;
++------------------------------------+------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Sun May  3 19:52:50 2026          ;
+; Quartus Prime Version              ; 23.1std.0 Build 991 11/28/2023 SC Lite Edition ;
+; Revision Name                      ; piano_top                                      ;
+; Top-level Entity Name              ; DE10_LITE_Temple_Top                           ;
+; Family                             ; MAX 10                                         ;
+; Total logic elements               ; 152                                            ;
+;     Total combinational functions  ; 152                                            ;
+;     Dedicated logic registers      ; 25                                             ;
+; Total registers                    ; 25                                             ;
+; Total pins                         ; 120                                            ;
+; Total virtual pins                 ; 0                                              ;
+; Total memory bits                  ; 0                                              ;
+; Embedded Multiplier 9-bit elements ; 0                                              ;
+; Total PLLs                         ; 0                                              ;
+; UFM blocks                         ; 0                                              ;
+; ADC blocks                         ; 0                                              ;
++------------------------------------+------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                ;
++------------------------------------------------------------------+----------------------+--------------------+
+; Option                                                           ; Setting              ; Default Value      ;
++------------------------------------------------------------------+----------------------+--------------------+
+; Device                                                           ; 10M50DAF484C6GES     ;                    ;
+; Top-level entity name                                            ; DE10_LITE_Temple_Top ; piano_top          ;
+; Family name                                                      ; MAX 10 FPGA          ; Cyclone V          ;
+; Maximum processors allowed for parallel compilation              ; 4                    ;                    ;
+; Use smart compilation                                            ; Off                  ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                   ; On                 ;
+; Enable compact report table                                      ; Off                  ; Off                ;
+; Restructure Multiplexers                                         ; Auto                 ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                  ; Off                ;
+; Preserve fewer node names                                        ; On                   ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable               ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001         ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993            ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto                 ; Auto               ;
+; Safe State Machine                                               ; Off                  ; Off                ;
+; Extract Verilog State Machines                                   ; On                   ; On                 ;
+; Extract VHDL State Machines                                      ; On                   ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                  ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000                 ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                  ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                   ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                   ; On                 ;
+; Parallel Synthesis                                               ; On                   ; On                 ;
+; DSP Block Balancing                                              ; Auto                 ; Auto               ;
+; NOT Gate Push-Back                                               ; On                   ; On                 ;
+; Power-Up Don't Care                                              ; On                   ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                  ; Off                ;
+; Remove Duplicate Registers                                       ; On                   ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                  ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                  ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                  ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                  ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                  ; Off                ;
+; Ignore SOFT Buffers                                              ; On                   ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                  ; Off                ;
+; Optimization Technique                                           ; Balanced             ; Balanced           ;
+; Carry Chain Length                                               ; 70                   ; 70                 ;
+; Auto Carry Chains                                                ; On                   ; On                 ;
+; Auto Open-Drain Pins                                             ; On                   ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                  ; Off                ;
+; Auto ROM Replacement                                             ; On                   ; On                 ;
+; Auto RAM Replacement                                             ; On                   ; On                 ;
+; Auto DSP Block Replacement                                       ; On                   ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto                 ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto                 ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                   ; On                 ;
+; Strict RAM Replacement                                           ; Off                  ; Off                ;
+; Allow Synchronous Control Signals                                ; On                   ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                  ; Off                ;
+; Auto RAM Block Balancing                                         ; On                   ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                  ; Off                ;
+; Auto Resource Sharing                                            ; Off                  ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                  ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                  ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                  ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                   ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                  ; Off                ;
+; Timing-Driven Synthesis                                          ; On                   ; On                 ;
+; Report Parameter Settings                                        ; On                   ; On                 ;
+; Report Source Assignments                                        ; On                   ; On                 ;
+; Report Connectivity Checks                                       ; On                   ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                  ; Off                ;
+; Synchronization Register Chain Length                            ; 2                    ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation   ; Normal compilation ;
+; HDL message level                                                ; Level2               ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                  ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000                 ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000                 ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                  ; 100                ;
+; Clock MUX Protection                                             ; On                   ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                  ; Off                ;
+; Block Design Naming                                              ; Auto                 ; Auto               ;
+; SDC constraint protection                                        ; Off                  ; Off                ;
+; Synthesis Effort                                                 ; Auto                 ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                   ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                  ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium               ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto                 ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                   ; On                 ;
++------------------------------------------------------------------+----------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 4           ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 4           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.0%      ;
+;     Processors 3-4         ;   0.0%      ;
++----------------------------+-------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                              ;
++----------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                          ; Library ;
++----------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------+---------+
+; piano_top.sv                     ; yes             ; User SystemVerilog HDL File  ; /home/ubuntu/environment/ece2613/bonusproject/piano_top.sv            ;         ;
+; lut.sv                           ; yes             ; User SystemVerilog HDL File  ; /home/ubuntu/environment/ece2613/bonusproject/lut.sv                  ;         ;
+; fsm.sv                           ; yes             ; User SystemVerilog HDL File  ; /home/ubuntu/environment/ece2613/bonusproject/fsm.sv                  ;         ;
+; octave_decoder.sv                ; yes             ; User SystemVerilog HDL File  ; /home/ubuntu/environment/ece2613/bonusproject/octave_decoder.sv       ;         ;
+; svn_seg_decoder.sv               ; yes             ; User SystemVerilog HDL File  ; /home/ubuntu/environment/ece2613/bonusproject/svn_seg_decoder.sv      ;         ;
+; counter_divider.sv               ; yes             ; User SystemVerilog HDL File  ; /home/ubuntu/environment/ece2613/bonusproject/counter_divider.sv      ;         ;
+; note_decoder.sv                  ; yes             ; User SystemVerilog HDL File  ; /home/ubuntu/environment/ece2613/bonusproject/note_decoder.sv         ;         ;
+; piano_logic.sv                   ; yes             ; User SystemVerilog HDL File  ; /home/ubuntu/environment/ece2613/bonusproject/piano_logic.sv          ;         ;
+; DE10_LITE_Temple_Top.sv          ; yes             ; User SystemVerilog HDL File  ; /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv ;         ;
++----------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------+---------+
+
+
++-----------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary               ;
++---------------------------------------------+-------------+
+; Resource                                    ; Usage       ;
++---------------------------------------------+-------------+
+; Estimated Total logic elements              ; 152         ;
+;                                             ;             ;
+; Total combinational functions               ; 152         ;
+; Logic element usage by number of LUT inputs ;             ;
+;     -- 4 input functions                    ; 66          ;
+;     -- 3 input functions                    ; 54          ;
+;     -- <=2 input functions                  ; 32          ;
+;                                             ;             ;
+; Logic elements by mode                      ;             ;
+;     -- normal mode                          ; 131         ;
+;     -- arithmetic mode                      ; 21          ;
+;                                             ;             ;
+; Total registers                             ; 25          ;
+;     -- Dedicated logic registers            ; 25          ;
+;     -- I/O registers                        ; 0           ;
+;                                             ;             ;
+; I/O pins                                    ; 120         ;
+;                                             ;             ;
+; Embedded Multiplier 9-bit elements          ; 0           ;
+;                                             ;             ;
+; Maximum fan-out node                        ; sw[6]~input ;
+; Maximum fan-out                             ; 35          ;
+; Total fan-out                               ; 760         ;
+; Average fan-out                             ; 1.75        ;
++---------------------------------------------+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                            ;
++-----------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+-----------------------------------------------------------------+----------------------+--------------+
+; Compilation Hierarchy Node        ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; UFM Blocks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; ADC blocks ; Full Hierarchy Name                                             ; Entity Name          ; Library Name ;
++-----------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+-----------------------------------------------------------------+----------------------+--------------+
+; |DE10_LITE_Temple_Top             ; 152 (0)             ; 25 (0)                    ; 0           ; 0          ; 0            ; 0       ; 0         ; 120  ; 0            ; 0          ; |DE10_LITE_Temple_Top                                           ; DE10_LITE_Temple_Top ; work         ;
+;    |piano_top:u_top|              ; 152 (0)             ; 25 (0)                    ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|piano_top:u_top                           ; piano_top            ; work         ;
+;       |counter_divider:u_counter| ; 92 (92)             ; 22 (22)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|piano_top:u_top|counter_divider:u_counter ; counter_divider      ; work         ;
+;       |fsm:u_fsm|                 ; 2 (2)               ; 2 (2)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|piano_top:u_top|fsm:u_fsm                 ; fsm                  ; work         ;
+;       |lut:u_lut|                 ; 40 (40)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|piano_top:u_top|lut:u_lut                 ; lut                  ; work         ;
+;       |note_decoder:u_note|       ; 3 (3)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|piano_top:u_top|note_decoder:u_note       ; note_decoder         ; work         ;
+;       |octave_decoder:u_octave|   ; 6 (6)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|piano_top:u_top|octave_decoder:u_octave   ; octave_decoder       ; work         ;
+;       |piano_logic:u_logic|       ; 2 (2)               ; 1 (1)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|piano_top:u_top|piano_logic:u_logic       ; piano_logic          ; work         ;
+;       |svn_seg_decoder:u_seg0|    ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|piano_top:u_top|svn_seg_decoder:u_seg0    ; svn_seg_decoder      ; work         ;
++-----------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+-----------------------------------------------------------------+----------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 25    ;
+; Number of registers using Synchronous Clear  ; 1     ;
+; Number of registers using Synchronous Load   ; 15    ;
+; Number of registers using Asynchronous Clear ; 0     ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 22    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                          ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------+
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |DE10_LITE_Temple_Top|piano_top:u_top|counter_divider:u_counter|count[17] ;
+; 7:1                ; 14 bits   ; 56 LEs        ; 56 LEs               ; 0 LEs                  ; Yes        ; |DE10_LITE_Temple_Top|piano_top:u_top|counter_divider:u_counter|count[14] ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |DE10_LITE_Temple_Top|piano_top:u_top|fsm:u_fsm|next_state                ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: piano_top:u_top|counter_divider:u_counter ;
++----------------+-------+---------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                          ;
++----------------+-------+---------------------------------------------------------------+
+; BIT_SIZE       ; 22    ; Signed Integer                                                ;
++----------------+-------+---------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "piano_top:u_top|svn_seg_decoder:u_seg5"                                                                                                                                                     ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port           ; Type  ; Severity ; Details                                                                                                                                                                            ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; bcd_in         ; Input ; Warning  ; Input port expression (1 bits) is smaller than the input port (4 bits) it drives.  Extra input bit(s) "bcd_in[3..1]" will be connected to GND.                                     ;
+; display_on     ; Input ; Warning  ; Input port expression (32 bits) is wider than the input port (1 bits) it drives.  The 31 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
+; display_on[-1] ; Input ; Info     ; Stuck at VCC                                                                                                                                                                       ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "piano_top:u_top|svn_seg_decoder:u_seg4"                                                                                                                                                     ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port           ; Type  ; Severity ; Details                                                                                                                                                                            ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; bcd_in         ; Input ; Warning  ; Input port expression (1 bits) is smaller than the input port (4 bits) it drives.  Extra input bit(s) "bcd_in[3..1]" will be connected to GND.                                     ;
+; display_on     ; Input ; Warning  ; Input port expression (32 bits) is wider than the input port (1 bits) it drives.  The 31 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
+; display_on[-1] ; Input ; Info     ; Stuck at VCC                                                                                                                                                                       ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "piano_top:u_top|svn_seg_decoder:u_seg3"                                                                                                                                                     ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port           ; Type  ; Severity ; Details                                                                                                                                                                            ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; bcd_in         ; Input ; Warning  ; Input port expression (1 bits) is smaller than the input port (4 bits) it drives.  Extra input bit(s) "bcd_in[3..1]" will be connected to GND.                                     ;
+; display_on     ; Input ; Warning  ; Input port expression (32 bits) is wider than the input port (1 bits) it drives.  The 31 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
+; display_on[-1] ; Input ; Info     ; Stuck at VCC                                                                                                                                                                       ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------+
+; Port Connectivity Checks: "piano_top:u_top|svn_seg_decoder:u_seg1" ;
++--------+-------+----------+----------------------------------------+
+; Port   ; Type  ; Severity ; Details                                ;
++--------+-------+----------+----------------------------------------+
+; bcd_in ; Input ; Info     ; Stuck at GND                           ;
++--------+-------+----------+----------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "piano_top:u_top|svn_seg_decoder:u_seg0"                                                                                                                                           ;
++--------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port   ; Type  ; Severity ; Details                                                                                                                                                                          ;
++--------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; bcd_in ; Input ; Warning  ; Input port expression (5 bits) is wider than the input port (4 bits) it drives.  The 1 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
++--------+-------+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "piano_top:u_top|octave_decoder:u_octave"                                                                                                                                     ;
++-------------+--------+----------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port        ; Type   ; Severity ; Details                                                                                                                                                               ;
++-------------+--------+----------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; octave      ; Output ; Warning  ; Output or bidir port (4 bits) is smaller than the port expression (5 bits) it drives.  The 1 most-significant bit(s) in the port expression will be connected to GND. ;
+; play_enable ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed.                                                              ;
++-------------+--------+----------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "piano_top:u_top"                                                                                         ;
++------+--------+----------+----------------------------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                                                  ;
++------+--------+----------+----------------------------------------------------------------------------------------------------------+
+; hex2 ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+----------------------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 120                         ;
+; cycloneiii_ff         ; 25                          ;
+;     ENA               ; 6                           ;
+;     ENA SCLR          ; 1                           ;
+;     ENA SLD           ; 15                          ;
+;     plain             ; 3                           ;
+; cycloneiii_io_obuf    ; 17                          ;
+; cycloneiii_lcell_comb ; 162                         ;
+;     arith             ; 21                          ;
+;         2 data inputs ; 21                          ;
+;     normal            ; 141                         ;
+;         0 data inputs ; 2                           ;
+;         1 data inputs ; 9                           ;
+;         2 data inputs ; 10                          ;
+;         3 data inputs ; 54                          ;
+;         4 data inputs ; 66                          ;
+;                       ;                             ;
+; Max LUT depth         ; 5.00                        ;
+; Average LUT depth     ; 3.73                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:01     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
+    Info: Processing started: Sun May  3 19:52:39 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off piano_top -c piano_top
+Info (20032): Parallel compilation is enabled and will use up to 4 processors
+Warning (20031): Parallel compilation is enabled for 4 processors, but there are only 2 processors in the system. Runtime may increase due to over usage of the processor space.
+Info (12021): Found 1 design units, including 1 entities, in source file piano_top.sv
+    Info (12023): Found entity 1: piano_top File: /home/ubuntu/environment/ece2613/bonusproject/piano_top.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file lut.sv
+    Info (12023): Found entity 1: lut File: /home/ubuntu/environment/ece2613/bonusproject/lut.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file fsm.sv
+    Info (12023): Found entity 1: fsm File: /home/ubuntu/environment/ece2613/bonusproject/fsm.sv Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file octave_decoder.sv
+    Info (12023): Found entity 1: octave_decoder File: /home/ubuntu/environment/ece2613/bonusproject/octave_decoder.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file svn_seg_decoder.sv
+    Info (12023): Found entity 1: svn_seg_decoder File: /home/ubuntu/environment/ece2613/bonusproject/svn_seg_decoder.sv Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file counter_divider.sv
+    Info (12023): Found entity 1: counter_divider File: /home/ubuntu/environment/ece2613/bonusproject/counter_divider.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file note_decoder.sv
+    Info (12023): Found entity 1: note_decoder File: /home/ubuntu/environment/ece2613/bonusproject/note_decoder.sv Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file piano_logic.sv
+    Info (12023): Found entity 1: piano_logic File: /home/ubuntu/environment/ece2613/bonusproject/piano_logic.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file DE10_LITE_Temple_Top.sv
+    Info (12023): Found entity 1: DE10_LITE_Temple_Top File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 39
+Info (12127): Elaborating entity "DE10_LITE_Temple_Top" for the top level hierarchy
+Warning (10034): Output port "arduino_out" at DE10_LITE_Temple_Top.sv(42) has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 42
+Warning (10034): Output port "ledr[7..3]" at DE10_LITE_Temple_Top.sv(87) has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 87
+Warning (10034): Output port "gpio[35..2]" at DE10_LITE_Temple_Top.sv(116) has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+Info (12128): Elaborating entity "piano_top" for hierarchy "piano_top:u_top" File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 153
+Warning (10034): Output port "hex2" at piano_top.sv(1) has no driver File: /home/ubuntu/environment/ece2613/bonusproject/piano_top.sv Line: 1
+Info (12128): Elaborating entity "note_decoder" for hierarchy "piano_top:u_top|note_decoder:u_note" File: /home/ubuntu/environment/ece2613/bonusproject/piano_top.sv Line: 7
+Info (12128): Elaborating entity "octave_decoder" for hierarchy "piano_top:u_top|octave_decoder:u_octave" File: /home/ubuntu/environment/ece2613/bonusproject/piano_top.sv Line: 8
+Info (10264): Verilog HDL Case Statement information at octave_decoder.sv(3): all case item expressions in this case statement are onehot File: /home/ubuntu/environment/ece2613/bonusproject/octave_decoder.sv Line: 3
+Warning (10034): Output port "play_enable" at octave_decoder.sv(1) has no driver File: /home/ubuntu/environment/ece2613/bonusproject/octave_decoder.sv Line: 1
+Info (12128): Elaborating entity "fsm" for hierarchy "piano_top:u_top|fsm:u_fsm" File: /home/ubuntu/environment/ece2613/bonusproject/piano_top.sv Line: 9
+Info (12128): Elaborating entity "lut" for hierarchy "piano_top:u_top|lut:u_lut" File: /home/ubuntu/environment/ece2613/bonusproject/piano_top.sv Line: 10
+Info (12128): Elaborating entity "piano_logic" for hierarchy "piano_top:u_top|piano_logic:u_logic" File: /home/ubuntu/environment/ece2613/bonusproject/piano_top.sv Line: 11
+Info (12128): Elaborating entity "counter_divider" for hierarchy "piano_top:u_top|counter_divider:u_counter" File: /home/ubuntu/environment/ece2613/bonusproject/piano_top.sv Line: 12
+Warning (10230): Verilog HDL assignment warning at counter_divider.sv(21): truncated value with size 32 to match size of target (22) File: /home/ubuntu/environment/ece2613/bonusproject/counter_divider.sv Line: 21
+Info (12128): Elaborating entity "svn_seg_decoder" for hierarchy "piano_top:u_top|svn_seg_decoder:u_seg0" File: /home/ubuntu/environment/ece2613/bonusproject/piano_top.sv Line: 13
+Warning (12011): Net is missing source, defaulting to GND
+    Warning (12110): Net "piano_top:u_top|octave[4]" is missing source, defaulting to GND File: /home/ubuntu/environment/ece2613/bonusproject/piano_top.sv Line: 4
+Warning (12241): 6 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Warning (13039): The following bidirectional pins have no drivers
+    Warning (13040): bidirectional pin "arduino_io[0]" has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 110
+    Warning (13040): bidirectional pin "arduino_io[1]" has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 110
+    Warning (13040): bidirectional pin "arduino_io[2]" has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 110
+    Warning (13040): bidirectional pin "arduino_io[3]" has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 110
+    Warning (13040): bidirectional pin "arduino_io[4]" has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 110
+    Warning (13040): bidirectional pin "arduino_io[5]" has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 110
+    Warning (13040): bidirectional pin "arduino_io[6]" has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 110
+    Warning (13040): bidirectional pin "arduino_io[7]" has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 110
+    Warning (13040): bidirectional pin "arduino_io[8]" has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 110
+    Warning (13040): bidirectional pin "arduino_io[9]" has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 110
+    Warning (13040): bidirectional pin "arduino_io[10]" has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 110
+    Warning (13040): bidirectional pin "arduino_io[11]" has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 110
+    Warning (13040): bidirectional pin "arduino_io[12]" has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 110
+    Warning (13040): bidirectional pin "arduino_io[13]" has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 110
+    Warning (13040): bidirectional pin "arduino_io[14]" has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 110
+    Warning (13040): bidirectional pin "arduino_io[15]" has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 110
+    Warning (13040): bidirectional pin "arduino_reset_n" has no driver File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 111
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "arduino_out[0]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 42
+    Warning (13410): Pin "arduino_out[1]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 42
+    Warning (13410): Pin "hex0[7]" is stuck at VCC File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 62
+    Warning (13410): Pin "hex1[6]" is stuck at VCC File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 65
+    Warning (13410): Pin "hex1[7]" is stuck at VCC File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 65
+    Warning (13410): Pin "hex3[1]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 71
+    Warning (13410): Pin "hex3[2]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 71
+    Warning (13410): Pin "hex3[6]" is stuck at VCC File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 71
+    Warning (13410): Pin "hex3[7]" is stuck at VCC File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 71
+    Warning (13410): Pin "hex4[1]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 74
+    Warning (13410): Pin "hex4[2]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 74
+    Warning (13410): Pin "hex4[6]" is stuck at VCC File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 74
+    Warning (13410): Pin "hex4[7]" is stuck at VCC File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 74
+    Warning (13410): Pin "hex5[1]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 77
+    Warning (13410): Pin "hex5[2]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 77
+    Warning (13410): Pin "hex5[6]" is stuck at VCC File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 77
+    Warning (13410): Pin "hex5[7]" is stuck at VCC File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 77
+    Warning (13410): Pin "ledr[2]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 87
+    Warning (13410): Pin "ledr[3]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 87
+    Warning (13410): Pin "ledr[4]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 87
+    Warning (13410): Pin "ledr[5]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 87
+    Warning (13410): Pin "ledr[6]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 87
+    Warning (13410): Pin "ledr[7]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 87
+    Warning (13410): Pin "gpio[2]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[3]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[4]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[5]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[6]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[7]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[8]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[9]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[10]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[11]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[12]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[13]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[14]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[15]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[16]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[17]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[18]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[19]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[20]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[21]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[22]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[23]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[24]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[25]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[26]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[27]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[28]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[29]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[30]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[31]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[32]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[33]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[34]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+    Warning (13410): Pin "gpio[35]" is stuck at GND File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 116
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 3 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "arduino_in[0]" File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 43
+    Warning (15610): No output dependent on input pin "arduino_in[1]" File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 43
+    Warning (15610): No output dependent on input pin "sw[1]" File: /home/ubuntu/environment/ece2613/bonusproject/DE10_LITE_Temple_Top.sv Line: 136
+Info (21057): Implemented 272 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 15 input pins
+    Info (21059): Implemented 88 output pins
+    Info (21060): Implemented 17 bidirectional pins
+    Info (21061): Implemented 152 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 90 warnings
+    Info: Peak virtual memory: 400 megabytes
+    Info: Processing ended: Sun May  3 19:52:50 2026
+    Info: Elapsed time: 00:00:11
+    Info: Total CPU time (on all processors): 00:00:19
+
+

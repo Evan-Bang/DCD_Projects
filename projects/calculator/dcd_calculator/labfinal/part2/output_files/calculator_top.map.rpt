@@ -1,0 +1,647 @@
+Analysis & Synthesis report for calculator_top
+Fri Apr 24 15:37:47 2026
+Quartus Prime Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis DSP Block Usage Summary
+  9. General Register Statistics
+ 10. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 11. Parameter Settings for Inferred Entity Instance: calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_mult:Mult0
+ 12. Parameter Settings for Inferred Entity Instance: calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_divide:Div0
+ 13. lpm_mult Parameter Settings by Entity Instance
+ 14. Port Connectivity Checks: "calculator_top:u_top|svn_seg_decoder:u_seg3_in"
+ 15. Port Connectivity Checks: "calculator_top:u_top|svn_seg_decoder:u_seg2_in"
+ 16. Port Connectivity Checks: "calculator_top:u_top|svn_seg_decoder:u_seg1_in"
+ 17. Port Connectivity Checks: "calculator_top:u_top|svn_seg_decoder:u_seg0_in"
+ 18. Port Connectivity Checks: "calculator_top:u_top|svn_seg_decoder:u_seg3"
+ 19. Port Connectivity Checks: "calculator_top:u_top|svn_seg_decoder:u_seg2"
+ 20. Port Connectivity Checks: "calculator_top:u_top|svn_seg_decoder:u_seg1"
+ 21. Port Connectivity Checks: "calculator_top:u_top|svn_seg_decoder:u_seg0"
+ 22. Port Connectivity Checks: "calculator_top:u_top|calculator_wrapper:u_wrap"
+ 23. Post-Synthesis Netlist Statistics for Top Partition
+ 24. Elapsed Time Per Partition
+ 25. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2023  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++-------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                        ;
++------------------------------------+------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Fri Apr 24 15:37:47 2026          ;
+; Quartus Prime Version              ; 23.1std.0 Build 991 11/28/2023 SC Lite Edition ;
+; Revision Name                      ; calculator_top                                 ;
+; Top-level Entity Name              ; DE10_LITE_Temple_Top                           ;
+; Family                             ; MAX 10                                         ;
+; Total logic elements               ; 477                                            ;
+;     Total combinational functions  ; 452                                            ;
+;     Dedicated logic registers      ; 42                                             ;
+; Total registers                    ; 42                                             ;
+; Total pins                         ; 75                                             ;
+; Total virtual pins                 ; 0                                              ;
+; Total memory bits                  ; 0                                              ;
+; Embedded Multiplier 9-bit elements ; 2                                              ;
+; Total PLLs                         ; 0                                              ;
+; UFM blocks                         ; 0                                              ;
+; ADC blocks                         ; 0                                              ;
++------------------------------------+------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                ;
++------------------------------------------------------------------+----------------------+--------------------+
+; Option                                                           ; Setting              ; Default Value      ;
++------------------------------------------------------------------+----------------------+--------------------+
+; Device                                                           ; 10M50DAF484C6GES     ;                    ;
+; Top-level entity name                                            ; DE10_LITE_Temple_Top ; calculator_top     ;
+; Family name                                                      ; MAX 10 FPGA          ; Cyclone V          ;
+; Maximum processors allowed for parallel compilation              ; 4                    ;                    ;
+; Use smart compilation                                            ; Off                  ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                   ; On                 ;
+; Enable compact report table                                      ; Off                  ; Off                ;
+; Restructure Multiplexers                                         ; Auto                 ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                  ; Off                ;
+; Preserve fewer node names                                        ; On                   ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable               ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001         ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993            ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto                 ; Auto               ;
+; Safe State Machine                                               ; Off                  ; Off                ;
+; Extract Verilog State Machines                                   ; On                   ; On                 ;
+; Extract VHDL State Machines                                      ; On                   ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                  ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000                 ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                  ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                   ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                   ; On                 ;
+; Parallel Synthesis                                               ; On                   ; On                 ;
+; DSP Block Balancing                                              ; Auto                 ; Auto               ;
+; NOT Gate Push-Back                                               ; On                   ; On                 ;
+; Power-Up Don't Care                                              ; On                   ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                  ; Off                ;
+; Remove Duplicate Registers                                       ; On                   ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                  ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                  ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                  ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                  ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                  ; Off                ;
+; Ignore SOFT Buffers                                              ; On                   ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                  ; Off                ;
+; Optimization Technique                                           ; Balanced             ; Balanced           ;
+; Carry Chain Length                                               ; 70                   ; 70                 ;
+; Auto Carry Chains                                                ; On                   ; On                 ;
+; Auto Open-Drain Pins                                             ; On                   ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                  ; Off                ;
+; Auto ROM Replacement                                             ; On                   ; On                 ;
+; Auto RAM Replacement                                             ; On                   ; On                 ;
+; Auto DSP Block Replacement                                       ; On                   ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto                 ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto                 ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                   ; On                 ;
+; Strict RAM Replacement                                           ; Off                  ; Off                ;
+; Allow Synchronous Control Signals                                ; On                   ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                  ; Off                ;
+; Auto RAM Block Balancing                                         ; On                   ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                  ; Off                ;
+; Auto Resource Sharing                                            ; Off                  ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                  ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                  ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                  ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                   ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                  ; Off                ;
+; Timing-Driven Synthesis                                          ; On                   ; On                 ;
+; Report Parameter Settings                                        ; On                   ; On                 ;
+; Report Source Assignments                                        ; On                   ; On                 ;
+; Report Connectivity Checks                                       ; On                   ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                  ; Off                ;
+; Synchronization Register Chain Length                            ; 2                    ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation   ; Normal compilation ;
+; HDL message level                                                ; Level2               ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                  ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000                 ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000                 ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                  ; 100                ;
+; Clock MUX Protection                                             ; On                   ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                  ; Off                ;
+; Block Design Naming                                              ; Auto                 ; Auto               ;
+; SDC constraint protection                                        ; Off                  ; Off                ;
+; Synthesis Effort                                                 ; Auto                 ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                   ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                  ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium               ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto                 ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                   ; On                 ;
++------------------------------------------------------------------+----------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 4           ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 4           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.0%      ;
+;     Processors 3-4         ;   0.0%      ;
++----------------------------+-------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                ;
++----------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                            ; Library ;
++----------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------------------------+---------+
+; calculator_top.sv                ; yes             ; User SystemVerilog HDL File  ; /home/ubuntu/environment/ece2613/labfinal/part2/calculator_top.sv                       ;         ;
+; calculator_wrapper.sv            ; yes             ; User SystemVerilog HDL File  ; /home/ubuntu/environment/ece2613/labfinal/part2/calculator_wrapper.sv                   ;         ;
+; fsm.sv                           ; yes             ; User SystemVerilog HDL File  ; /home/ubuntu/environment/ece2613/labfinal/part2/fsm.sv                                  ;         ;
+; alu.sv                           ; yes             ; User SystemVerilog HDL File  ; /home/ubuntu/environment/ece2613/labfinal/part2/alu.sv                                  ;         ;
+; svn_seg_decoder.sv               ; yes             ; User SystemVerilog HDL File  ; /home/ubuntu/environment/ece2613/labfinal/part2/svn_seg_decoder.sv                      ;         ;
+; bin_to_bcd.sv                    ; yes             ; User SystemVerilog HDL File  ; /home/ubuntu/environment/ece2613/labfinal/part2/bin_to_bcd.sv                           ;         ;
+; DE10_LITE_Temple_Top.sv          ; yes             ; User SystemVerilog HDL File  ; /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv                 ;         ;
+; lpm_mult.tdf                     ; yes             ; Megafunction                 ; /home/ubuntu/intelFPGA_lite/23.1std/quartus/libraries/megafunctions/lpm_mult.tdf        ;         ;
+; aglobal231.inc                   ; yes             ; Megafunction                 ; /home/ubuntu/intelFPGA_lite/23.1std/quartus/libraries/megafunctions/aglobal231.inc      ;         ;
+; lpm_add_sub.inc                  ; yes             ; Megafunction                 ; /home/ubuntu/intelFPGA_lite/23.1std/quartus/libraries/megafunctions/lpm_add_sub.inc     ;         ;
+; multcore.inc                     ; yes             ; Megafunction                 ; /home/ubuntu/intelFPGA_lite/23.1std/quartus/libraries/megafunctions/multcore.inc        ;         ;
+; bypassff.inc                     ; yes             ; Megafunction                 ; /home/ubuntu/intelFPGA_lite/23.1std/quartus/libraries/megafunctions/bypassff.inc        ;         ;
+; altshift.inc                     ; yes             ; Megafunction                 ; /home/ubuntu/intelFPGA_lite/23.1std/quartus/libraries/megafunctions/altshift.inc        ;         ;
+; db/mult_bgs.tdf                  ; yes             ; Auto-Generated Megafunction  ; /home/ubuntu/environment/ece2613/labfinal/part2/db/mult_bgs.tdf                         ;         ;
+; lpm_divide.tdf                   ; yes             ; Megafunction                 ; /home/ubuntu/intelFPGA_lite/23.1std/quartus/libraries/megafunctions/lpm_divide.tdf      ;         ;
+; abs_divider.inc                  ; yes             ; Megafunction                 ; /home/ubuntu/intelFPGA_lite/23.1std/quartus/libraries/megafunctions/abs_divider.inc     ;         ;
+; sign_div_unsign.inc              ; yes             ; Megafunction                 ; /home/ubuntu/intelFPGA_lite/23.1std/quartus/libraries/megafunctions/sign_div_unsign.inc ;         ;
+; db/lpm_divide_nco.tdf            ; yes             ; Auto-Generated Megafunction  ; /home/ubuntu/environment/ece2613/labfinal/part2/db/lpm_divide_nco.tdf                   ;         ;
+; db/abs_divider_scg.tdf           ; yes             ; Auto-Generated Megafunction  ; /home/ubuntu/environment/ece2613/labfinal/part2/db/abs_divider_scg.tdf                  ;         ;
+; db/alt_u_div_cke.tdf             ; yes             ; Auto-Generated Megafunction  ; /home/ubuntu/environment/ece2613/labfinal/part2/db/alt_u_div_cke.tdf                    ;         ;
+; db/add_sub_t3c.tdf               ; yes             ; Auto-Generated Megafunction  ; /home/ubuntu/environment/ece2613/labfinal/part2/db/add_sub_t3c.tdf                      ;         ;
+; db/add_sub_u3c.tdf               ; yes             ; Auto-Generated Megafunction  ; /home/ubuntu/environment/ece2613/labfinal/part2/db/add_sub_u3c.tdf                      ;         ;
+; db/lpm_abs_4b9.tdf               ; yes             ; Auto-Generated Megafunction  ; /home/ubuntu/environment/ece2613/labfinal/part2/db/lpm_abs_4b9.tdf                      ;         ;
++----------------------------------+-----------------+------------------------------+-----------------------------------------------------------------------------------------+---------+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                                                                     ;
++---------------------------------------------+-------------------------------------------------------------------+
+; Resource                                    ; Usage                                                             ;
++---------------------------------------------+-------------------------------------------------------------------+
+; Estimated Total logic elements              ; 477                                                               ;
+;                                             ;                                                                   ;
+; Total combinational functions               ; 452                                                               ;
+; Logic element usage by number of LUT inputs ;                                                                   ;
+;     -- 4 input functions                    ; 283                                                               ;
+;     -- 3 input functions                    ; 137                                                               ;
+;     -- <=2 input functions                  ; 32                                                                ;
+;                                             ;                                                                   ;
+; Logic elements by mode                      ;                                                                   ;
+;     -- normal mode                          ; 362                                                               ;
+;     -- arithmetic mode                      ; 90                                                                ;
+;                                             ;                                                                   ;
+; Total registers                             ; 42                                                                ;
+;     -- Dedicated logic registers            ; 42                                                                ;
+;     -- I/O registers                        ; 0                                                                 ;
+;                                             ;                                                                   ;
+; I/O pins                                    ; 75                                                                ;
+;                                             ;                                                                   ;
+; Embedded Multiplier 9-bit elements          ; 2                                                                 ;
+;                                             ;                                                                   ;
+; Maximum fan-out node                        ; calculator_top:u_top|calculator_wrapper:u_wrap|fsm:u_fsm|Equal0~0 ;
+; Maximum fan-out                             ; 47                                                                ;
+; Total fan-out                               ; 1875                                                              ;
+; Average fan-out                             ; 2.90                                                              ;
++---------------------------------------------+-------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                                                                                                                                           ;
++-------------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+--------------+
+; Compilation Hierarchy Node                      ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; UFM Blocks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; ADC blocks ; Full Hierarchy Name                                                                                                                                                                              ; Entity Name          ; Library Name ;
++-------------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+--------------+
+; |DE10_LITE_Temple_Top                           ; 452 (1)             ; 42 (0)                    ; 0           ; 0          ; 2            ; 0       ; 1         ; 75   ; 0            ; 0          ; |DE10_LITE_Temple_Top                                                                                                                                                                            ; DE10_LITE_Temple_Top ; work         ;
+;    |calculator_top:u_top|                       ; 451 (61)            ; 42 (0)                    ; 0           ; 0          ; 2            ; 0       ; 1         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top                                                                                                                                                       ; calculator_top       ; work         ;
+;       |bin_to_bcd:u_bcd0|                       ; 47 (47)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|bin_to_bcd:u_bcd0                                                                                                                                     ; bin_to_bcd           ; work         ;
+;       |bin_to_bcd:u_bcd1|                       ; 51 (51)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|bin_to_bcd:u_bcd1                                                                                                                                     ; bin_to_bcd           ; work         ;
+;       |calculator_wrapper:u_wrap|               ; 256 (10)            ; 42 (37)                   ; 0           ; 0          ; 2            ; 0       ; 1         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|calculator_wrapper:u_wrap                                                                                                                             ; calculator_wrapper   ; work         ;
+;          |alu:u_alu|                            ; 235 (66)            ; 0 (0)                     ; 0           ; 0          ; 2            ; 0       ; 1         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu                                                                                                                   ; alu                  ; work         ;
+;             |lpm_divide:Div0|                   ; 169 (0)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_divide:Div0                                                                                                   ; lpm_divide           ; work         ;
+;                |lpm_divide_nco:auto_generated|  ; 169 (0)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_divide:Div0|lpm_divide_nco:auto_generated                                                                     ; lpm_divide_nco       ; work         ;
+;                   |abs_divider_scg:divider|     ; 169 (20)            ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_divide:Div0|lpm_divide_nco:auto_generated|abs_divider_scg:divider                                             ; abs_divider_scg      ; work         ;
+;                      |alt_u_div_cke:divider|    ; 119 (116)           ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_divide:Div0|lpm_divide_nco:auto_generated|abs_divider_scg:divider|alt_u_div_cke:divider                       ; alt_u_div_cke        ; work         ;
+;                         |add_sub_t3c:add_sub_0| ; 1 (1)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_divide:Div0|lpm_divide_nco:auto_generated|abs_divider_scg:divider|alt_u_div_cke:divider|add_sub_t3c:add_sub_0 ; add_sub_t3c          ; work         ;
+;                         |add_sub_u3c:add_sub_1| ; 2 (2)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_divide:Div0|lpm_divide_nco:auto_generated|abs_divider_scg:divider|alt_u_div_cke:divider|add_sub_u3c:add_sub_1 ; add_sub_u3c          ; work         ;
+;                      |lpm_abs_4b9:my_abs_den|   ; 18 (18)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_divide:Div0|lpm_divide_nco:auto_generated|abs_divider_scg:divider|lpm_abs_4b9:my_abs_den                      ; lpm_abs_4b9          ; work         ;
+;                      |lpm_abs_4b9:my_abs_num|   ; 12 (12)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_divide:Div0|lpm_divide_nco:auto_generated|abs_divider_scg:divider|lpm_abs_4b9:my_abs_num                      ; lpm_abs_4b9          ; work         ;
+;             |lpm_mult:Mult0|                    ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 2            ; 0       ; 1         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_mult:Mult0                                                                                                    ; lpm_mult             ; work         ;
+;                |mult_bgs:auto_generated|        ; 0 (0)               ; 0 (0)                     ; 0           ; 0          ; 2            ; 0       ; 1         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_mult:Mult0|mult_bgs:auto_generated                                                                            ; mult_bgs             ; work         ;
+;          |fsm:u_fsm|                            ; 11 (11)             ; 5 (5)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|calculator_wrapper:u_wrap|fsm:u_fsm                                                                                                                   ; fsm                  ; work         ;
+;       |svn_seg_decoder:u_seg0_in|               ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|svn_seg_decoder:u_seg0_in                                                                                                                             ; svn_seg_decoder      ; work         ;
+;       |svn_seg_decoder:u_seg0|                  ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|svn_seg_decoder:u_seg0                                                                                                                                ; svn_seg_decoder      ; work         ;
+;       |svn_seg_decoder:u_seg1_in|               ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|svn_seg_decoder:u_seg1_in                                                                                                                             ; svn_seg_decoder      ; work         ;
+;       |svn_seg_decoder:u_seg1|                  ; 7 (7)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|svn_seg_decoder:u_seg1                                                                                                                                ; svn_seg_decoder      ; work         ;
+;       |svn_seg_decoder:u_seg2_in|               ; 4 (4)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|svn_seg_decoder:u_seg2_in                                                                                                                             ; svn_seg_decoder      ; work         ;
+;       |svn_seg_decoder:u_seg2|                  ; 4 (4)               ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |DE10_LITE_Temple_Top|calculator_top:u_top|svn_seg_decoder:u_seg2                                                                                                                                ; svn_seg_decoder      ; work         ;
++-------------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-----------------------------------------------------+
+; Analysis & Synthesis DSP Block Usage Summary        ;
++---------------------------------------+-------------+
+; Statistic                             ; Number Used ;
++---------------------------------------+-------------+
+; Simple Multipliers (9-bit)            ; 0           ;
+; Simple Multipliers (18-bit)           ; 1           ;
+; Embedded Multiplier Blocks            ; --          ;
+; Embedded Multiplier 9-bit elements    ; 2           ;
+; Signed Embedded Multipliers           ; 1           ;
+; Unsigned Embedded Multipliers         ; 0           ;
+; Mixed Sign Embedded Multipliers       ; 0           ;
+; Variable Sign Embedded Multipliers    ; 0           ;
+; Dedicated Input Shift Register Chains ; 0           ;
++---------------------------------------+-------------+
+Note: number of Embedded Multiplier Blocks used is only available after a successful fit.
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 42    ;
+; Number of registers using Synchronous Clear  ; 3     ;
+; Number of registers using Synchronous Load   ; 2     ;
+; Number of registers using Asynchronous Clear ; 37    ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 39    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                        ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                              ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------+
+; 11:1               ; 2 bits    ; 14 LEs        ; 10 LEs               ; 4 LEs                  ; Yes        ; |DE10_LITE_Temple_Top|calculator_top:u_top|calculator_wrapper:u_wrap|fsm:u_fsm|state[0] ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |DE10_LITE_Temple_Top|calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|Mux3     ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |DE10_LITE_Temple_Top|calculator_top:u_top|disp3[0]                                     ;
+; 4:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; No         ; |DE10_LITE_Temple_Top|calculator_top:u_top|disp5[3]                                     ;
+; 5:1                ; 9 bits    ; 27 LEs        ; 18 LEs               ; 9 LEs                  ; No         ; |DE10_LITE_Temple_Top|calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|Mux16    ;
+; 5:1                ; 21 bits   ; 63 LEs        ; 63 LEs               ; 0 LEs                  ; No         ; |DE10_LITE_Temple_Top|calculator_top:u_top|disp2[0]                                     ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_mult:Mult0 ;
++------------------------------------------------+----------+--------------------------------------------------------------+
+; Parameter Name                                 ; Value    ; Type                                                         ;
++------------------------------------------------+----------+--------------------------------------------------------------+
+; AUTO_CARRY_CHAINS                              ; ON       ; AUTO_CARRY                                                   ;
+; IGNORE_CARRY_BUFFERS                           ; OFF      ; IGNORE_CARRY                                                 ;
+; AUTO_CASCADE_CHAINS                            ; ON       ; AUTO_CASCADE                                                 ;
+; IGNORE_CASCADE_BUFFERS                         ; OFF      ; IGNORE_CASCADE                                               ;
+; LPM_WIDTHA                                     ; 10       ; Untyped                                                      ;
+; LPM_WIDTHB                                     ; 10       ; Untyped                                                      ;
+; LPM_WIDTHP                                     ; 20       ; Untyped                                                      ;
+; LPM_WIDTHR                                     ; 20       ; Untyped                                                      ;
+; LPM_WIDTHS                                     ; 1        ; Untyped                                                      ;
+; LPM_REPRESENTATION                             ; SIGNED   ; Untyped                                                      ;
+; LPM_PIPELINE                                   ; 0        ; Untyped                                                      ;
+; LATENCY                                        ; 0        ; Untyped                                                      ;
+; INPUT_A_IS_CONSTANT                            ; NO       ; Untyped                                                      ;
+; INPUT_B_IS_CONSTANT                            ; NO       ; Untyped                                                      ;
+; USE_EAB                                        ; OFF      ; Untyped                                                      ;
+; MAXIMIZE_SPEED                                 ; 6        ; Untyped                                                      ;
+; DEVICE_FAMILY                                  ; MAX 10   ; Untyped                                                      ;
+; CARRY_CHAIN                                    ; MANUAL   ; Untyped                                                      ;
+; APEX20K_TECHNOLOGY_MAPPER                      ; LUT      ; TECH_MAPPER_APEX20K                                          ;
+; DEDICATED_MULTIPLIER_CIRCUITRY                 ; AUTO     ; Untyped                                                      ;
+; DEDICATED_MULTIPLIER_MIN_INPUT_WIDTH_FOR_AUTO  ; 0        ; Untyped                                                      ;
+; DEDICATED_MULTIPLIER_MIN_OUTPUT_WIDTH_FOR_AUTO ; 0        ; Untyped                                                      ;
+; CBXI_PARAMETER                                 ; mult_bgs ; Untyped                                                      ;
+; INPUT_A_FIXED_VALUE                            ; Bx       ; Untyped                                                      ;
+; INPUT_B_FIXED_VALUE                            ; Bx       ; Untyped                                                      ;
+; USE_AHDL_IMPLEMENTATION                        ; OFF      ; Untyped                                                      ;
++------------------------------------------------+----------+--------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_divide:Div0 ;
++------------------------+----------------+---------------------------------------------------------------------------------+
+; Parameter Name         ; Value          ; Type                                                                            ;
++------------------------+----------------+---------------------------------------------------------------------------------+
+; LPM_WIDTHN             ; 10             ; Untyped                                                                         ;
+; LPM_WIDTHD             ; 10             ; Untyped                                                                         ;
+; LPM_NREPRESENTATION    ; SIGNED         ; Untyped                                                                         ;
+; LPM_DREPRESENTATION    ; SIGNED         ; Untyped                                                                         ;
+; LPM_PIPELINE           ; 0              ; Untyped                                                                         ;
+; LPM_REMAINDERPOSITIVE  ; FALSE          ; Untyped                                                                         ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                                                         ;
+; CBXI_PARAMETER         ; lpm_divide_nco ; Untyped                                                                         ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                                                         ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                                                         ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                                                      ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                                                    ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                                                    ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                                                                  ;
++------------------------+----------------+---------------------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; lpm_mult Parameter Settings by Entity Instance                                                                  ;
++---------------------------------------+-------------------------------------------------------------------------+
+; Name                                  ; Value                                                                   ;
++---------------------------------------+-------------------------------------------------------------------------+
+; Number of entity instances            ; 1                                                                       ;
+; Entity Instance                       ; calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_mult:Mult0 ;
+;     -- LPM_WIDTHA                     ; 10                                                                      ;
+;     -- LPM_WIDTHB                     ; 10                                                                      ;
+;     -- LPM_WIDTHP                     ; 20                                                                      ;
+;     -- LPM_REPRESENTATION             ; SIGNED                                                                  ;
+;     -- INPUT_A_IS_CONSTANT            ; NO                                                                      ;
+;     -- INPUT_B_IS_CONSTANT            ; NO                                                                      ;
+;     -- USE_EAB                        ; OFF                                                                     ;
+;     -- DEDICATED_MULTIPLIER_CIRCUITRY ; AUTO                                                                    ;
+;     -- INPUT_A_FIXED_VALUE            ; Bx                                                                      ;
+;     -- INPUT_B_FIXED_VALUE            ; Bx                                                                      ;
++---------------------------------------+-------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "calculator_top:u_top|svn_seg_decoder:u_seg3_in"                                                                                                                                             ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port           ; Type  ; Severity ; Details                                                                                                                                                                            ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; display_on     ; Input ; Warning  ; Input port expression (32 bits) is wider than the input port (1 bits) it drives.  The 31 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
+; display_on[-1] ; Input ; Info     ; Stuck at VCC                                                                                                                                                                       ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "calculator_top:u_top|svn_seg_decoder:u_seg2_in"                                                                                                                                             ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port           ; Type  ; Severity ; Details                                                                                                                                                                            ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; display_on     ; Input ; Warning  ; Input port expression (32 bits) is wider than the input port (1 bits) it drives.  The 31 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
+; display_on[-1] ; Input ; Info     ; Stuck at VCC                                                                                                                                                                       ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "calculator_top:u_top|svn_seg_decoder:u_seg1_in"                                                                                                                                             ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port           ; Type  ; Severity ; Details                                                                                                                                                                            ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; display_on     ; Input ; Warning  ; Input port expression (32 bits) is wider than the input port (1 bits) it drives.  The 31 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
+; display_on[-1] ; Input ; Info     ; Stuck at VCC                                                                                                                                                                       ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "calculator_top:u_top|svn_seg_decoder:u_seg0_in"                                                                                                                                             ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port           ; Type  ; Severity ; Details                                                                                                                                                                            ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; display_on     ; Input ; Warning  ; Input port expression (32 bits) is wider than the input port (1 bits) it drives.  The 31 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
+; display_on[-1] ; Input ; Info     ; Stuck at VCC                                                                                                                                                                       ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "calculator_top:u_top|svn_seg_decoder:u_seg3"                                                                                                                                                ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port           ; Type  ; Severity ; Details                                                                                                                                                                            ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; display_on     ; Input ; Warning  ; Input port expression (32 bits) is wider than the input port (1 bits) it drives.  The 31 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
+; display_on[-1] ; Input ; Info     ; Stuck at VCC                                                                                                                                                                       ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "calculator_top:u_top|svn_seg_decoder:u_seg2"                                                                                                                                                ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port           ; Type  ; Severity ; Details                                                                                                                                                                            ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; display_on     ; Input ; Warning  ; Input port expression (32 bits) is wider than the input port (1 bits) it drives.  The 31 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
+; display_on[-1] ; Input ; Info     ; Stuck at VCC                                                                                                                                                                       ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "calculator_top:u_top|svn_seg_decoder:u_seg1"                                                                                                                                                ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port           ; Type  ; Severity ; Details                                                                                                                                                                            ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; display_on     ; Input ; Warning  ; Input port expression (32 bits) is wider than the input port (1 bits) it drives.  The 31 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
+; display_on[-1] ; Input ; Info     ; Stuck at VCC                                                                                                                                                                       ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "calculator_top:u_top|svn_seg_decoder:u_seg0"                                                                                                                                                ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port           ; Type  ; Severity ; Details                                                                                                                                                                            ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; display_on     ; Input ; Warning  ; Input port expression (32 bits) is wider than the input port (1 bits) it drives.  The 31 most-significant bit(s) in the expression will be dangling if they have no other fanouts. ;
+; display_on[-1] ; Input ; Info     ; Stuck at VCC                                                                                                                                                                       ;
++----------------+-------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "calculator_top:u_top|calculator_wrapper:u_wrap"                                        ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; display ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 75                          ;
+; cycloneiii_ff         ; 42                          ;
+;     ENA CLR           ; 37                          ;
+;     ENA SCLR SLD      ; 2                           ;
+;     SCLR              ; 1                           ;
+;     plain             ; 2                           ;
+; cycloneiii_lcell_comb ; 454                         ;
+;     arith             ; 90                          ;
+;         2 data inputs ; 1                           ;
+;         3 data inputs ; 89                          ;
+;     normal            ; 364                         ;
+;         0 data inputs ; 10                          ;
+;         1 data inputs ; 2                           ;
+;         2 data inputs ; 21                          ;
+;         3 data inputs ; 48                          ;
+;         4 data inputs ; 283                         ;
+; cycloneiii_mac_mult   ; 1                           ;
+; cycloneiii_mac_out    ; 1                           ;
+;                       ;                             ;
+; Max LUT depth         ; 32.20                       ;
+; Average LUT depth     ; 17.23                       ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:03     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 23.1std.0 Build 991 11/28/2023 SC Lite Edition
+    Info: Processing started: Fri Apr 24 15:37:36 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off calculator_top -c calculator_top
+Info (20032): Parallel compilation is enabled and will use up to 4 processors
+Warning (20031): Parallel compilation is enabled for 4 processors, but there are only 2 processors in the system. Runtime may increase due to over usage of the processor space.
+Info (12021): Found 1 design units, including 1 entities, in source file calculator_top.sv
+    Info (12023): Found entity 1: calculator_top File: /home/ubuntu/environment/ece2613/labfinal/part2/calculator_top.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file calculator_wrapper.sv
+    Info (12023): Found entity 1: calculator_wrapper File: /home/ubuntu/environment/ece2613/labfinal/part2/calculator_wrapper.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file fsm.sv
+    Info (12023): Found entity 1: fsm File: /home/ubuntu/environment/ece2613/labfinal/part2/fsm.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file alu.sv
+    Info (12023): Found entity 1: alu File: /home/ubuntu/environment/ece2613/labfinal/part2/alu.sv Line: 7
+Info (12021): Found 1 design units, including 1 entities, in source file svn_seg_decoder.sv
+    Info (12023): Found entity 1: svn_seg_decoder File: /home/ubuntu/environment/ece2613/labfinal/part2/svn_seg_decoder.sv Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file bin_to_bcd.sv
+    Info (12023): Found entity 1: bin_to_bcd File: /home/ubuntu/environment/ece2613/labfinal/part2/bin_to_bcd.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file DE10_LITE_Temple_Top.sv
+    Info (12023): Found entity 1: DE10_LITE_Temple_Top File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 39
+Info (12127): Elaborating entity "DE10_LITE_Temple_Top" for the top level hierarchy
+Warning (10034): Output port "arduino_out" at DE10_LITE_Temple_Top.sv(42) has no driver File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 42
+Warning (10034): Output port "ledr[9..3]" at DE10_LITE_Temple_Top.sv(87) has no driver File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 87
+Info (12128): Elaborating entity "calculator_top" for hierarchy "calculator_top:u_top" File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 155
+Info (12128): Elaborating entity "calculator_wrapper" for hierarchy "calculator_top:u_top|calculator_wrapper:u_wrap" File: /home/ubuntu/environment/ece2613/labfinal/part2/calculator_top.sv Line: 7
+Warning (10036): Verilog HDL or VHDL warning at calculator_wrapper.sv(18): object "a_reg" assigned a value but never read File: /home/ubuntu/environment/ece2613/labfinal/part2/calculator_wrapper.sv Line: 18
+Warning (10036): Verilog HDL or VHDL warning at calculator_wrapper.sv(18): object "b_reg" assigned a value but never read File: /home/ubuntu/environment/ece2613/labfinal/part2/calculator_wrapper.sv Line: 18
+Info (12128): Elaborating entity "fsm" for hierarchy "calculator_top:u_top|calculator_wrapper:u_wrap|fsm:u_fsm" File: /home/ubuntu/environment/ece2613/labfinal/part2/calculator_wrapper.sv Line: 23
+Info (12128): Elaborating entity "alu" for hierarchy "calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu" File: /home/ubuntu/environment/ece2613/labfinal/part2/calculator_wrapper.sv Line: 33
+Warning (10230): Verilog HDL assignment warning at alu.sv(42): truncated value with size 21 to match size of target (10) File: /home/ubuntu/environment/ece2613/labfinal/part2/alu.sv Line: 42
+Info (12128): Elaborating entity "bin_to_bcd" for hierarchy "calculator_top:u_top|bin_to_bcd:u_bcd0" File: /home/ubuntu/environment/ece2613/labfinal/part2/calculator_top.sv Line: 8
+Warning (10230): Verilog HDL assignment warning at bin_to_bcd.sv(24): truncated value with size 32 to match size of target (4) File: /home/ubuntu/environment/ece2613/labfinal/part2/bin_to_bcd.sv Line: 24
+Warning (10230): Verilog HDL assignment warning at bin_to_bcd.sv(25): truncated value with size 32 to match size of target (4) File: /home/ubuntu/environment/ece2613/labfinal/part2/bin_to_bcd.sv Line: 25
+Warning (10230): Verilog HDL assignment warning at bin_to_bcd.sv(26): truncated value with size 32 to match size of target (4) File: /home/ubuntu/environment/ece2613/labfinal/part2/bin_to_bcd.sv Line: 26
+Info (12128): Elaborating entity "svn_seg_decoder" for hierarchy "calculator_top:u_top|svn_seg_decoder:u_seg0" File: /home/ubuntu/environment/ece2613/labfinal/part2/calculator_top.sv Line: 10
+Info (278001): Inferred 2 megafunctions from design logic
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|Mult0" File: /home/ubuntu/environment/ece2613/labfinal/part2/alu.sv Line: 27
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|Div0" File: /home/ubuntu/environment/ece2613/labfinal/part2/alu.sv Line: 35
+Info (12130): Elaborated megafunction instantiation "calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_mult:Mult0" File: /home/ubuntu/environment/ece2613/labfinal/part2/alu.sv Line: 27
+Info (12133): Instantiated megafunction "calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_mult:Mult0" with the following parameter: File: /home/ubuntu/environment/ece2613/labfinal/part2/alu.sv Line: 27
+    Info (12134): Parameter "LPM_WIDTHA" = "10"
+    Info (12134): Parameter "LPM_WIDTHB" = "10"
+    Info (12134): Parameter "LPM_WIDTHP" = "20"
+    Info (12134): Parameter "LPM_WIDTHR" = "20"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "6"
+Info (12021): Found 1 design units, including 1 entities, in source file db/mult_bgs.tdf
+    Info (12023): Found entity 1: mult_bgs File: /home/ubuntu/environment/ece2613/labfinal/part2/db/mult_bgs.tdf Line: 29
+Info (12130): Elaborated megafunction instantiation "calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_divide:Div0" File: /home/ubuntu/environment/ece2613/labfinal/part2/alu.sv Line: 35
+Info (12133): Instantiated megafunction "calculator_top:u_top|calculator_wrapper:u_wrap|alu:u_alu|lpm_divide:Div0" with the following parameter: File: /home/ubuntu/environment/ece2613/labfinal/part2/alu.sv Line: 35
+    Info (12134): Parameter "LPM_WIDTHN" = "10"
+    Info (12134): Parameter "LPM_WIDTHD" = "10"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "LPM_HINT" = "LPM_REMAINDERPOSITIVE=FALSE"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_nco.tdf
+    Info (12023): Found entity 1: lpm_divide_nco File: /home/ubuntu/environment/ece2613/labfinal/part2/db/lpm_divide_nco.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/abs_divider_scg.tdf
+    Info (12023): Found entity 1: abs_divider_scg File: /home/ubuntu/environment/ece2613/labfinal/part2/db/abs_divider_scg.tdf Line: 27
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_cke.tdf
+    Info (12023): Found entity 1: alt_u_div_cke File: /home/ubuntu/environment/ece2613/labfinal/part2/db/alt_u_div_cke.tdf Line: 27
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_t3c.tdf
+    Info (12023): Found entity 1: add_sub_t3c File: /home/ubuntu/environment/ece2613/labfinal/part2/db/add_sub_t3c.tdf Line: 23
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_u3c.tdf
+    Info (12023): Found entity 1: add_sub_u3c File: /home/ubuntu/environment/ece2613/labfinal/part2/db/add_sub_u3c.tdf Line: 23
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_abs_4b9.tdf
+    Info (12023): Found entity 1: lpm_abs_4b9 File: /home/ubuntu/environment/ece2613/labfinal/part2/db/lpm_abs_4b9.tdf Line: 25
+Warning (12241): 8 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Info (13014): Ignored 18 buffer(s)
+    Info (13016): Ignored 18 CARRY_SUM buffer(s)
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "arduino_out[0]" is stuck at GND File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 42
+    Warning (13410): Pin "arduino_out[1]" is stuck at GND File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 42
+    Warning (13410): Pin "hex0[7]" is stuck at VCC File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 62
+    Warning (13410): Pin "hex1[7]" is stuck at VCC File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 65
+    Warning (13410): Pin "hex2[7]" is stuck at VCC File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 68
+    Warning (13410): Pin "hex3[7]" is stuck at VCC File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 71
+    Warning (13410): Pin "hex4[0]" is stuck at VCC File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 74
+    Warning (13410): Pin "hex4[1]" is stuck at VCC File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 74
+    Warning (13410): Pin "hex4[2]" is stuck at VCC File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 74
+    Warning (13410): Pin "hex4[3]" is stuck at VCC File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 74
+    Warning (13410): Pin "hex4[4]" is stuck at VCC File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 74
+    Warning (13410): Pin "hex4[5]" is stuck at VCC File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 74
+    Warning (13410): Pin "hex4[7]" is stuck at VCC File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 74
+    Warning (13410): Pin "hex5[7]" is stuck at VCC File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 77
+    Warning (13410): Pin "ledr[3]" is stuck at GND File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 87
+    Warning (13410): Pin "ledr[4]" is stuck at GND File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 87
+    Warning (13410): Pin "ledr[5]" is stuck at GND File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 87
+    Warning (13410): Pin "ledr[6]" is stuck at GND File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 87
+    Warning (13410): Pin "ledr[7]" is stuck at GND File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 87
+    Warning (13410): Pin "ledr[8]" is stuck at GND File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 87
+    Warning (13410): Pin "ledr[9]" is stuck at GND File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 87
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 2 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "arduino_in[0]" File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 43
+    Warning (15610): No output dependent on input pin "arduino_in[1]" File: /home/ubuntu/environment/ece2613/labfinal/part2/DE10_LITE_Temple_Top.sv Line: 43
+Info (21057): Implemented 554 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 15 input pins
+    Info (21059): Implemented 60 output pins
+    Info (21061): Implemented 477 logic cells
+    Info (21062): Implemented 2 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 35 warnings
+    Info: Peak virtual memory: 406 megabytes
+    Info: Processing ended: Fri Apr 24 15:37:47 2026
+    Info: Elapsed time: 00:00:11
+    Info: Total CPU time (on all processors): 00:00:21
+
+

@@ -1,0 +1,16 @@
+Analysis & Synthesis Status : Successful - Fri Apr 24 15:37:47 2026
+Quartus Prime Version : 23.1std.0 Build 991 11/28/2023 SC Lite Edition
+Revision Name : calculator_top
+Top-level Entity Name : DE10_LITE_Temple_Top
+Family : MAX 10
+Total logic elements : 477
+    Total combinational functions : 452
+    Dedicated logic registers : 42
+Total registers : 42
+Total pins : 75
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 2
+Total PLLs : 0
+UFM blocks : 0
+ADC blocks : 0
